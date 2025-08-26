@@ -10,7 +10,6 @@ echo Database is now available
 
 exec odoo \
     --http-port="${PORT}" \
-    --init=all \
     --without-demo=True \
     --proxy-mode \
     --db_host="${ODOO_DATABASE_HOST}" \
@@ -22,4 +21,5 @@ exec odoo \
     --smtp-port="${ODOO_SMTP_PORT_NUMBER}" \
     --smtp-user="${ODOO_SMTP_USER}" \
     --smtp-password="${ODOO_SMTP_PASSWORD}" \
-    --email-from="${ODOO_EMAIL_FROM}" 2>&1
+    --email-from="${ODOO_EMAIL_FROM}" \
+    --addons-path=/mnt/custom_addons,/usr/lib/python3/dist-packages/odoo/addons
